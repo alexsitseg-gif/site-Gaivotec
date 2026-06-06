@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaivotec | Energia Solar Fotovoltaica em Balneário Gaivota, SC</title>
+    <meta name="description" content="Reduza sua conta de luz com energia solar instalada por especialistas. Simulação gratuita de economia fotovoltaica para RS e SC — Sul do Brasil. Gaivotec: projetos residenciais, comerciais e rurais.">
+    
+    <!-- Favicon (SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 80 L50 20 L80 80 L50 65 Z' fill='%23FF6A00'/%3E%3Cpath d='M50 20 L65 50 L50 45 L35 50 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- FLOATING WHATSAPP CTA -->
+    <a href="https://wa.me/5548992015976?text=Ol%C3%A1%2C+quero+receber+uma+simula%C3%A7%C3%A3o+gratuita+de+energia+solar+com+a+Gaivotec." class="whatsapp-float" target="_blank" title="Falar no WhatsApp" id="floating-whatsapp-btn">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-link" id="nav-brand">
+                <img src="assets/logo.png" alt="Gaivotec Energias Renováveis" class="nav-logo-img">
+            </a>
+            
+            <button class="btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.9rem; box-shadow: none;" id="nav-cta-btn">
+                Simulação Grátis <i class="fa-solid fa-calculator"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- SECTION 1: HERO SECTION COM QUESTIONÁRIO -->
+        <section class="hero" id="topo">
+            <div class="hero-container">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-sun"></i> Energia Solar Fotovoltaica
+                    </div>
+                    <h1 class="hero-title">
+                        Reduza sua conta de luz com energia solar <span>instalada por especialistas.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Faça uma simulação gratuita e descubra se a energia solar compensa para sua casa, empresa ou propriedade rural. Atendemos todo o <strong>Rio Grande do Sul e Santa Catarina</strong>.
+                    </p>
+                    
+                    <ul class="hero-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Projeto personalizado conforme seu consumo</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Instalação profissional com acompanhamento técnico</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Atendimento em todo o RS e SC — Sul do Brasil</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Suporte até a homologação junto à CELESC e RGE/CEEE</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Possibilidade de financiamento facilitado sob análise</li>
+                    </ul>
+                    
+                    <div class="hero-actions">
+                        <button class="btn-primary" id="hero-cta-scroll">
+                            Calcular minha economia agora <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- QUESTIONÁRIO RÁPIDO -->
+                <div class="hero-right" id="simulador-card">
+                    <div class="quiz-widget">
+                        <h3 class="quiz-title">Simule sua energia solar</h3>
+                        <p class="quiz-subtitle">Leva menos de 1 minuto para começar</p>
+                        
+                        <div class="quiz-progress-container">
+                            <div class="quiz-progress-bar" id="quiz-progress"></div>
+                        </div>
+                        
+                        <form id="solar-quiz-form" onsubmit="return false;">
+                            <!-- STEP 1: Tipo Imóvel -->
+                            <div class="quiz-pane active" id="quiz-step-1">
+                                <h4 class="quiz-question">1. Qual é o tipo do seu imóvel?</h4>
+                                <div class="quiz-options-grid">
+                                    <div class="quiz-option selected" data-step="1" data-value="Residência">
+                                        <span>Residência</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="1" data-value="Comércio">
+                                        <span>Comércio</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="1" data-value="Empresa">
+                                        <span>Empresa</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="1" data-value="Propriedade rural">
+                                        <span>Propriedade rural</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- STEP 2: Conta de Luz -->
+                            <div class="quiz-pane" id="quiz-step-2">
+                                <h4 class="quiz-question">2. Qual o valor médio da sua conta de luz?</h4>
+                                <div class="quiz-options-grid">
+                                    <div class="quiz-option selected" data-step="2" data-value="Até R$ 300">
+                                        <span>Até R$ 300</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="2" data-value="De R$ 300 a R$ 600">
+                                        <span>De R$ 300 a R$ 600</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="2" data-value="De R$ 600 a R$ 1.000">
+                                        <span>De R$ 600 a R$ 1.000</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="2" data-value="Acima de R$ 1.000">
+                                        <span>Acima de R$ 1.000</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- STEP 3: Cidade -->
+                            <div class="quiz-pane" id="quiz-step-3">
+                                <h4 class="quiz-question">3. Em qual cidade fica o imóvel?</h4>
+                                <div class="form-group">
+                                    <input type="text" class="input-control" id="quiz-city" placeholder="Ex: Balneário Gaivota - SC" required>
+                                </div>
+                            </div>
+                            
+                            <!-- STEP 4: Forma Pagamento -->
+                            <div class="quiz-pane" id="quiz-step-4">
+                                <h4 class="quiz-question">4. Você pretende pagar como?</h4>
+                                <div class="quiz-options-grid">
+                                    <div class="quiz-option selected" data-step="4" data-value="À vista">
+                                        <span>À vista</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="4" data-value="Financiado">
+                                        <span>Financiado</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                    <div class="quiz-option" data-step="4" data-value="Quero avaliar as opções">
+                                        <span>Quero avaliar as opções</span>
+                                        <div class="quiz-option-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- STEP 5: Contatos -->
+                            <div class="quiz-pane" id="quiz-step-5">
+                                <h4 class="quiz-question">5. Para onde enviamos sua simulação?</h4>
+                                <div class="form-group">
+                                    <label for="quiz-name">Seu Nome</label>
+                                    <input type="text" class="input-control" id="quiz-name" placeholder="Digite seu nome completo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quiz-whatsapp">Seu WhatsApp</label>
+                                    <input type="tel" class="input-control" id="quiz-whatsapp" placeholder="(48) 99201-5976" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Navigation Buttons -->
+                            <div class="quiz-navigation">
+                                <button type="button" class="quiz-btn-prev" id="quiz-prev" style="visibility: hidden;">
+                                    <i class="fa-solid fa-arrow-left"></i> Voltar
+                                </button>
+                                <button type="button" class="btn-primary" id="quiz-next" style="margin-left: auto;">
+                                    Avançar <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            
+                            <p class="quiz-microcopy">
+                                Sem compromisso. A equipe da Gaivotec analisa seu consumo e retorna com uma estimativa personalizada.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: LOGOS DE PARCEIROS (Marcas Homologadas) -->
+        <section class="partner-logos-bar">
+            <div class="partner-logos-inner">
+                <span class="partner-logos-title">Marcas Parceiras &amp; Equipamentos Homologados</span>
+                <div class="partner-logos-grid">
+                    <div class="partner-logo-item">
+                        <img src="assets/brand-trina.png" alt="Trina Solar" class="brand-logo-img">
+                    </div>
+                    <div class="partner-logo-item">
+                        <img src="assets/brand-deye.png" alt="Deye" class="brand-logo-img">
+                    </div>
+                    <div class="partner-logo-item">
+                        <img src="assets/brand-jinko.png" alt="JinKo Solar" class="brand-logo-img">
+                    </div>
+                    <div class="partner-logo-item">
+                        <img src="assets/brand-intelbras.png" alt="Intelbras Solar" class="brand-logo-img">
+                    </div>
+                    <div class="partner-logo-item">
+                        <img src="assets/brand-canadian-byd.png" alt="Canadian Solar e BYD Energia Solar" class="brand-logo-img brand-logo-wide">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: BLOCO DE BENEFÍCIOS DIRETOS -->
+        <section class="section" id="beneficios">
+            <div class="benefits-container">
+                <div class="benefits-left">
+                    <span class="section-subtitle">Economia e Controle</span>
+                    <h2 class="section-title" style="text-align: left;">Energia solar não é só economia. É previsibilidade, segurança e controle.</h2>
+                    <p class="section-desc">
+                        Com a Gaivotec, você entende de forma clara se o investimento faz sentido para o seu consumo antes de tomar qualquer decisão técnica ou financeira.
+                    </p>
+                    <a href="#simulador-card" class="btn-primary scroll-trigger" style="margin-top: 2rem;">
+                        Quero fazer minha simulação gratuita <i class="fa-solid fa-circle-chevron-right"></i>
+                    </a>
+                </div>
+                
+                <div class="benefits-right">
+                    <ul class="benefits-list">
+                        <li class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-wallet"></i></div>
+                            <div class="benefit-content">
+                                <h4>Redução da Conta de Luz</h4>
+                                <p>Descubra o potencial de redução no seu boleto de energia elétrica mensal.</p>
+                            </div>
+                        </li>
+                        <li class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                            <div class="benefit-content">
+                                <h4>Análise Personalizada</h4>
+                                <p>Um estudo dimensionado especificamente para o perfil físico do seu imóvel.</p>
+                            </div>
+                        </li>
+                        <li class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-calculator"></i></div>
+                            <div class="benefit-content">
+                                <h4>Tamanho Ideal do Sistema</h4>
+                                <p>Evite gastar mais comprando equipamentos além da sua real necessidade.</p>
+                            </div>
+                        </li>
+                        <li class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="benefit-content">
+                                <h4>Instalação e Suporte</h4>
+                                <p>Acompanhamento total realizado por profissionais qualificados na área de eletrotécnica.</p>
+                            </div>
+                        </li>
+                        <li class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <div class="benefit-content">
+                                <h4>Facilidade de Pagamento</h4>
+                                <p>Avaliamos linhas de financiamento solar e parcelamentos para o seu perfil.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BLOCO DE DOR E OBJEÇÕES -->
+        <section class="section" id="objecoes" style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+            <div class="section-header">
+                <span class="section-subtitle">Análise Sem Medo</span>
+                <h2 class="section-title">Sua conta de luz continua chegando alta todos os meses?</h2>
+                <p class="section-desc">Muita gente adia a energia solar porque tem medo de comprar errado, pagar caro, ter problemas no telhado ou não saber se compensa.</p>
+            </div>
+            
+            <div class="objections-grid">
+                <div class="objection-card">
+                    <div class="objection-icon"><i class="fa-solid fa-circle-question"></i></div>
+                    <h3 class="objection-title">Será que compensa para mim?</h3>
+                    <p class="objection-desc">Analisamos seu consumo real e histórico elétrico para provar se a conta fecha antes de você fechar negócio.</p>
+                </div>
+                <div class="objection-card">
+                    <div class="objection-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <h3 class="objection-title">É muito caro?</h3>
+                    <p class="objection-desc">O sistema se paga com a própria economia gerada. Existem linhas que substituem a conta pelo valor da parcela.</p>
+                </div>
+                <div class="objection-card">
+                    <div class="objection-icon"><i class="fa-solid fa-house-chimney-crack"></i></div>
+                    <h3 class="objection-title">Problema no telhado?</h3>
+                    <p class="objection-desc">A equipe técnica avalia a estrutura física, vedações e fixações para garantir estanqueidade total e segurança.</p>
+                </div>
+                <div class="objection-card">
+                    <div class="objection-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <h3 class="objection-title">Ainda vou pagar conta?</h3>
+                    <p class="objection-desc">Você pagará apenas a taxa de disponibilidade da concessionária (CELESC) e eventuais tarifas de iluminação pública.</p>
+                </div>
+                <div class="objection-card">
+                    <div class="objection-icon"><i class="fa-solid fa-percent"></i></div>
+                    <h3 class="objection-title">Posso financiar?</h3>
+                    <p class="objection-desc">Sim. Fazemos a intermediação com parceiros bancários para encontrar taxas de juros competitivas.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <p style="font-size: 1.15rem; font-weight: 600; margin-bottom: 2rem;">
+                    A Gaivotec não empurra sistema. Primeiro analisamos o seu caso individualmente. Depois mostramos se faz sentido econômico.
+                </p>
+                <a href="#simulador-card" class="btn-secondary scroll-trigger">Solicitar Análise de Viabilidade</a>
+            </div>
+        </section>
+
+        <!-- SECTION 4: BLOCO DE AUTORIDADE E PROVA -->
+        <section class="section" id="autoridade">
+            <div class="section-header">
+                <span class="section-subtitle">Diferenciais Técnicos</span>
+                <h2 class="section-title">Por que escolher a Gaivotec?</h2>
+                <p class="section-desc">Somos especialistas em energia solar fotovoltaica com sede em Balneário Gaivota — SC, atendendo projetos residenciais, comerciais e rurais em todo o <strong>Rio Grande do Sul e Santa Catarina</strong>.</p>
+            </div>
+            
+            <div class="authority-grid">
+                <div class="authority-card">
+                    <div class="authority-num">+50</div>
+                    <div class="authority-label">Sistemas Solar Comercializados</div>
+                    <div class="authority-sublabel">Projetos eficientes em operação</div>
+                </div>
+                <div class="authority-card">
+                    <div class="authority-num">R$ 1.5M</div>
+                    <div class="authority-label">Em Vendas no Último Ano</div>
+                    <div class="authority-sublabel">Consistência e crescimento no mercado</div>
+                </div>
+                <div class="authority-card">
+                    <div class="authority-num">7 Anos</div>
+                    <div class="authority-label">De Experiência Técnica</div>
+                    <div class="authority-sublabel">Liderado por Técnico em Eletrotécnica</div>
+                </div>
+                <div class="authority-card">
+                    <div class="authority-num">100%</div>
+                    <div class="authority-label">Suporte até a Homologação</div>
+                    <div class="authority-sublabel">Garantia de aprovação junto à CELESC</div>
+                </div>
+            </div>
+            
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 3rem; margin-top: 4rem; display: flex; flex-direction: column; gap: 1.5rem;">
+                <h3 style="font-size: 1.6rem; color: var(--color-orange);"><i class="fa-solid fa-user-tie"></i> Liderança e Rigor Técnico</h3>
+                <p style="font-size: 1.05rem; line-height: 1.7; margin: 0;">
+                    A Gaivotec atua há <strong>2 anos como marca consolidada</strong> e é liderada diretamente por <strong>Alex Glashorester</strong>, profissional com <strong>7 anos de experiência ativa no setor fotovoltaico</strong> e com formação técnica sólida em <strong>Eletrotécnica</strong>. Com sede em Balneário Gaivota — SC, realizamos projetos em todo o <strong>Sul do Brasil (RS e SC)</strong>, com mão de obra especializada, cumprindo as normas NR-10 e NR-35 e utilizando as marcas mais reconhecidas do mercado nacional de módulos e inversores.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BLOCO “COMO FUNCIONA” -->
+        <section class="section" id="como-funciona" style="border-top: 1px solid var(--border-color); background: rgba(0, 0, 0, 0.1);">
+            <div class="section-header">
+                <span class="section-subtitle">Passo a Passo</span>
+                <h2 class="section-title">Como funciona sua simulação com a Gaivotec</h2>
+                <p class="section-desc">Entenda as etapas simples para ligar sua casa ou empresa ao sol de forma segura.</p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-badge">1</div>
+                    <h3 class="step-title">Você envia sua conta de luz</h3>
+                    <p class="step-desc">Analisamos o seu consumo elétrico histórico, o tipo de ligação (monofásico, bi ou trifásico) e as características do seu imóvel.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">2</div>
+                    <h3 class="step-title">Dimensionamos o sistema</h3>
+                    <p class="step-desc">Calculamos a potência em kWp necessária, a estimativa de geração mensal de energia limpa e a área física de telhado exigida.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">3</div>
+                    <h3 class="step-title">Apresentamos a economia</h3>
+                    <p class="step-desc">Você visualiza o valor de economia estimada anual, o investimento aproximado e as melhores formas de pagamento ou parcelamento.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">4</div>
+                    <h3 class="step-title">Instalamos com equipe própria</h3>
+                    <p class="step-desc">Utilizamos módulos eficientes, inversores homologados e estruturas de fixação de altíssima resistência e durabilidade.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">5</div>
+                    <h3 class="step-title">Acompanhamos a homologação</h3>
+                    <p class="step-desc">Cuidamos de toda a burocracia técnica com a concessionária CELESC até o medidor ser trocado e o sistema começar a gerar.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="#simulador-card" class="btn-primary scroll-trigger">Começar minha simulação agora <i class="fa-solid fa-circle-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- SECTION 6: BLOCO ANTES E DEPOIS -->
+        <section class="section" id="antes-depois">
+            <div class="section-header">
+                <span class="section-subtitle">Comparativo Prático</span>
+                <h2 class="section-title">Antes e depois da energia solar bem planejada</h2>
+                <p class="section-desc">A diferença entre instalar com base em uma simulação técnica séria ou arriscar com amadores.</p>
+            </div>
+            
+            <div class="before-after-grid">
+                <!-- ANTES -->
+                <div class="ba-column before-column">
+                    <div class="ba-header before">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        <h3 class="ba-title">Antes (Sem Planejamento)</h3>
+                    </div>
+                    <ul class="ba-list">
+                        <li class="ba-item"><i class="fa-solid fa-ban"></i> Conta de luz alta, oscilante e imprevisível todo mês</li>
+                        <li class="ba-item"><i class="fa-solid fa-ban"></i> Medo constante dos reajustes de tarifas e bandeiras tarifárias</li>
+                        <li class="ba-item"><i class="fa-solid fa-ban"></i> Insegurança se o sistema realmente trará retorno financeiro</li>
+                        <li class="ba-item"><i class="fa-solid fa-ban"></i> Insegurança sobre avarias no telhado por má vedação ou fixação</li>
+                        <li class="ba-item"><i class="fa-solid fa-ban"></i> Confusão ao analisar propostas técnicas complexas de fornecedores</li>
+                        <li class="ba-item"><i class="fa-solid fa-ban"></i> Falta de clareza nas taxas de juros de financiamento solar</li>
+                    </ul>
+                </div>
+                
+                <!-- DEPOIS -->
+                <div class="ba-column after-column">
+                    <div class="ba-header after">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3 class="ba-title">Depois (Com a Gaivotec)</h3>
+                    </div>
+                    <ul class="ba-list">
+                        <li class="ba-item"><i class="fa-solid fa-check"></i> Previsibilidade financeira nos custos de energia da família/empresa</li>
+                        <li class="ba-item"><i class="fa-solid fa-check"></i> Projeto dimensionado de forma correta para sua média real de consumo</li>
+                        <li class="ba-item"><i class="fa-solid fa-check"></i> Entendimento claro do prazo de payback do investimento fotovoltaico</li>
+                        <li class="ba-item"><i class="fa-solid fa-check"></i> Instalação física realizada por equipe certificada e engenharia</li>
+                        <li class="ba-item"><i class="fa-solid fa-check"></i> Suporte total durante as etapas burocráticas junto à CELESC</li>
+                        <li class="ba-item"><i class="fa-solid fa-check"></i> Economia real de longo prazo com garantia estrutural robusta</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3.5rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <p style="font-size: 1.1rem; font-weight: 500; color: var(--color-gray-light); line-height: 1.6;">
+                    A diferença crucial está em fazer uma análise de consumo séria antes de instalar. É exatamente isso que a Gaivotec oferece gratuitamente.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 7: BLOCO DE FINANCIAMENTO -->
+        <section class="section" id="financiamento" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: rgba(255, 106, 0, 0.01);">
+            <div class="financing-banner">
+                <div class="financing-content">
+                    <span class="section-subtitle" style="text-align: left;">Crédito Facilitado</span>
+                    <h2>Energia solar pode caber no seu bolso</h2>
+                    <p>
+                        A Gaivotec orienta e ajuda você a escolher as melhores linhas de financiamento solar do mercado, com parcelas planejadas para serem pagas pela própria economia gerada na conta.
+                    </p>
+                    <a href="#simulador-card" class="btn-primary scroll-trigger">Ver opções para o meu imóvel <i class="fa-solid fa-wallet"></i></a>
+                </div>
+                
+                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); padding: 3rem; border-radius: var(--radius-lg);">
+                    <ul class="financing-bullets">
+                        <li style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--color-orange);"><i class="fa-solid fa-circle-dollar-to-slot"></i> Condições de Financiamento:</li>
+                        <li><i class="fa-solid fa-check"></i> Financiamentos bancários sob análise rápida de crédito</li>
+                        <li><i class="fa-solid fa-check"></i> Parcelas que podem se igualar ou ficar abaixo do boleto atual da CELESC</li>
+                        <li><i class="fa-solid fa-check"></i> Opções específicas para residências, comércios, indústrias e áreas rurais</li>
+                        <li><i class="fa-solid fa-check"></i> Simulação financeira detalhada incluída em nossa proposta</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: BLOCO AMBIENTAL -->
+        <section class="section" id="ambiental">
+            <div class="benefits-container" style="grid-template-columns: 0.8fr 1.2fr;">
+                <div style="display: flex; justify-content: center; align-items: center; font-size: 8rem; color: var(--color-orange); opacity: 0.8;">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <span class="section-subtitle">Sustentabilidade Real</span>
+                    <h2 class="section-title" style="text-align: left;">Economize todos os meses e ajude o meio ambiente</h2>
+                    <p class="section-desc" style="margin-bottom: 2rem;">
+                        Além de blindar suas finanças contra a inflação energética, a instalação de módulos fotovoltaicos reduz a pegada de carbono, gerando valor sustentável imediato e de longo prazo.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-md);">
+                            <h4 style="color: var(--color-orange); font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-solar-panel"></i> Energia Limpa</h4>
+                            <p style="font-size: 0.85rem; color: var(--color-gray-light);">Geração livre de ruídos e resíduos poluentes.</p>
+                        </div>
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-md);">
+                            <h4 style="color: var(--color-orange); font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-earth-americas"></i> Menor Impacto</h4>
+                            <p style="font-size: 0.85rem; color: var(--color-gray-light);">Combate a emissão de CO₂ na atmosfera de forma prática.</p>
+                        </div>
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-md);">
+                            <h4 style="color: var(--color-orange); font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-battery-three-quarters"></i> Independência</h4>
+                            <p style="font-size: 0.85rem; color: var(--color-gray-light);">Redução expressiva da dependência da rede elétrica comum.</p>
+                        </div>
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-md);">
+                            <h4 style="color: var(--color-orange); font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-house-circle-check"></i> Valorização</h4>
+                            <p style="font-size: 0.85rem; color: var(--color-gray-light);">Valorização média de 3% a 6% do valor de mercado do seu imóvel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: DEPOIMENTOS DE CLIENTES (Para preencher depois) -->
+        <section class="section" id="depoimentos" style="border-top: 1px solid var(--border-color); background: rgba(0,0,0,0.05);">
+            <div class="section-header">
+                <span class="section-subtitle">Opinião de quem já economiza</span>
+                <h2 class="section-title">O que dizem os clientes da Gaivotec</h2>
+                <p class="section-desc">Confira os resultados reais e a experiência de quem já instalou energia solar conosco em Balneário Gaivota e região.</p>
+            </div>
+            
+            <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <!-- Depoimento 1 -->
+                <div class="testimonial-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2.25rem; border-radius: var(--radius-md); position: relative; transition: all var(--transition-fast);">
+                    <div style="display: flex; gap: 0.25rem; color: var(--color-orange); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--color-gray-light); font-style: italic; margin-bottom: 1.5rem; line-height: 1.6;">
+                        "Espaço reservado para o depoimento do seu cliente residencial. Exemplo: A economia na fatura veio logo no primeiro mês após a instalação da Gaivotec. Atendimento técnico excepcional!"
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+                        <strong style="font-size: 1rem; color: var(--color-white);">Cliente Residencial Fictício</strong>
+                        <span style="font-size: 0.8rem; color: var(--color-gray-muted);">Balneário Gaivota - SC</span>
+                    </div>
+                </div>
+                
+                <!-- Depoimento 2 -->
+                <div class="testimonial-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2.25rem; border-radius: var(--radius-md); position: relative; transition: all var(--transition-fast);">
+                    <div style="display: flex; gap: 0.25rem; color: var(--color-orange); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--color-gray-light); font-style: italic; margin-bottom: 1.5rem; line-height: 1.6;">
+                        "Espaço reservado para o depoimento do seu cliente comercial. Exemplo: Reduzimos os custos fixos da nossa empresa pela metade. O payback do sistema solar da Gaivotec foi exatamente como o planejado."
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+                        <strong style="font-size: 1rem; color: var(--color-white);">Cliente Comercial Fictício</strong>
+                        <span style="font-size: 0.8rem; color: var(--color-gray-muted);">Comércio local - Sombrio - SC</span>
+                    </div>
+                </div>
+                
+                <!-- Depoimento 3 -->
+                <div class="testimonial-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2.25rem; border-radius: var(--radius-md); position: relative; transition: all var(--transition-fast);">
+                    <div style="display: flex; gap: 0.25rem; color: var(--color-orange); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--color-gray-light); font-style: italic; margin-bottom: 1.5rem; line-height: 1.6;">
+                        "Espaço reservado para o depoimento do seu cliente rural. Exemplo: O sistema solar no galpão atendeu perfeitamente ao consumo de energia das nossas máquinas de ordenha e resfriadores."
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+                        <strong style="font-size: 1rem; color: var(--color-white);">Produtor Rural Fictício</strong>
+                        <span style="font-size: 0.8rem; color: var(--color-gray-muted);">Propriedade Agrícola - Araranguá - SC</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: FAQ -->
+        <section class="section" id="faq" style="border-top: 1px solid var(--border-color);">
+            <div class="section-header">
+                <span class="section-subtitle">Dúvidas Frequentes</span>
+                <h2 class="section-title">Perguntas comuns sobre energia solar</h2>
+                <p class="section-desc">Encontre respostas rápidas para as principais dúvidas técnicas e comerciais dos nossos clientes.</p>
+            </div>
+            
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Energia solar ainda compensa?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Sim, pode compensar bastante para quem tem conta de luz média ou alta. Mas o resultado de economia real depende do consumo do imóvel, tarifa local, insolação disponível e tamanho do sistema instalado. Por isso a Gaivotec realiza uma simulação personalizada para o seu caso antes da contratação.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Preciso pagar alguma coisa para simular?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Não. A simulação inicial, o dimensionamento básico e o estudo técnico de viabilidade são 100% gratuitos e sem qualquer tipo de compromisso comercial.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Energia solar funciona em dias nublados?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Sim. O sistema fotovoltaico continua gerando eletricidade através da radiação difusa, contudo, a produção em dias fechados é menor do que em dias de céu limpo e sol forte.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Posso financiar o sistema?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Em muitos casos, sim. Temos convênio com diversas instituições bancárias e a aprovação está sujeita a análise de crédito padrão e condições de cada banco parceiro.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Pode dar problema no telhado?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Uma instalação bem feita e vedada por uma equipe especializada elimina riscos de infiltrações. A Gaivotec analisa a resistência mecânica do telhado antes de montar as placas e utiliza fixadores e vedações de alto padrão.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Depois de instalar, minha conta zera?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Normalmente não zera por completo. Você ainda continuará pagando a taxa de conexão mínima da concessionária (CELESC), impostos regulados e taxa de iluminação pública da sua cidade. A simulação serve justamente para dar clareza sobre esses valores remanescentes.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 7 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        A Gaivotec acompanha a homologação?
+                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Sim. A Gaivotec oferece acompanhamento técnico integral de ponta a ponta, cuidando da burocracia, documentos, engenharia e agendamento da vistoria da CELESC até o sistema solar ser completamente homologado.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10: CTA FINAL -->
+        <section class="cta-final">
+            <div class="cta-final-container">
+                <h2 class="cta-final-title">Sua conta de luz não precisa continuar pesando no orçamento</h2>
+                <p class="cta-final-desc">
+                    Faça uma simulação gratuita e descubra se a energia solar é uma boa opção para sua casa, empresa ou propriedade rural.
+                </p>
+                <div style="background: var(--bg-surface); border: 1px solid var(--border-color); padding: 2rem; border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-bottom: 2rem;">
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; font-size: 0.95rem;">
+                        <li><i class="fa-solid fa-check" style="color: var(--color-orange);"></i> Atendimento em todo o RS e SC — Sul do Brasil</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--color-orange);"></i> Projeto dimensionado de forma exclusiva para o seu caso</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--color-orange);"></i> Instalação física conduzida por especialistas certificados</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--color-orange);"></i> Homologação inclusa junto à CELESC, RGE e CEEE</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--color-orange);"></i> Orientação completa sobre linhas de financiamento solar</li>
+                    </ul>
+                </div>
+                <a href="#simulador-card" class="btn-primary scroll-trigger" style="font-size: 1.1rem; padding: 1.1rem 2.25rem;">
+                    Solicitar minha simulação gratuita agora <i class="fa-solid fa-arrow-up"></i>
+                </a>
+                <p style="font-size: 0.8rem; color: var(--color-gray-muted); margin-top: 1rem;">
+                    Leva menos de 1 minuto para começar. A equipe da Gaivotec entra em contato pelo WhatsApp.
+                </p>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo-link">
+                    <img src="assets/logo.png" alt="Gaivotec Energias Renováveis" class="footer-logo-img">
+                </a>
+                <p style="font-size: 0.9rem; color: var(--color-gray-light); line-height: 1.6;">
+                    Especialistas em energia solar fotovoltaica com atendimento em todo o <strong>RS e SC</strong>. Projetos residenciais, comerciais e rurais com segurança, economia real e suporte de ponta a ponta.
+                </p>
+                <div class="footer-socials">
+                    <a href="https://instagram.com/gaivotec.energiasolar" target="_blank" class="footer-social-link" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/5548992015976?text=Ol%C3%A1%2C+quero+receber+uma+simula%C3%A7%C3%A3o+gratuita+de+energia+solar+com+a+Gaivotec." target="_blank" class="footer-social-link" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Contato de Vendas</h4>
+                <ul class="footer-links">
+                    <li class="footer-link-item">
+                        <a href="https://wa.me/5548992015976?text=Ol%C3%A1%2C+quero+receber+uma+simula%C3%A7%C3%A3o+gratuita+de+energia+solar+com+a+Gaivotec." target="_blank" style="font-weight: 700; color: var(--color-orange);">
+                            <i class="fa-brands fa-whatsapp"></i> (48) 99201-5976
+                        </a>
+                    </li>
+                    <li class="footer-link-item" style="color: var(--color-gray-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <i class="fa-solid fa-envelope"></i> vendasgaivotec@gmail.com
+                    </li>
+                    <li class="footer-link-item" style="color: var(--color-gray-light); font-size: 0.9rem;">
+                        <i class="fa-solid fa-envelope"></i> admgaivotec@gmail.com
+                    </li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Localização da Gaivotec</h4>
+                <div class="footer-contact-info">
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>
+                            <strong>Sede:</strong> Av. Interpraias, 648, Itapuã<br>
+                            Balneário Gaivota - SC, 88955-000<br>
+                            <strong>Área de Atendimento:</strong> Rio Grande do Sul e Santa Catarina<br>
+                            <span style="color: var(--color-orange); font-weight: 600;">Sul do Brasil</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>&copy; 2026 Gaivotec Ltda. Todos os direitos reservados. CNPJ: 55.727.337/0001-97.</span>
+            <span>Energia Solar | RS &amp; SC — Sul do Brasil</span>
+        </div>
+    </footer>
+
+    <!-- Local Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
